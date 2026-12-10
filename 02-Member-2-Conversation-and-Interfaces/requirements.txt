@@ -1,0 +1,2 @@
+# Streamlit provides the web chat interface. The coordinator itself uses the standard library.
+streamlit
