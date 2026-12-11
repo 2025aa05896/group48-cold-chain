@@ -1,2 +1,2 @@
 # AI assistance disclosure
-GPT-6 Luna was consulted only for minor support tasks, including clarifying edge-case requirements, suggesting small code cleanups, and light editing of tests and documentation, with every output reviewed and adapted by the group.
+GPT-6 Luna provided limited, targeted support with requirement interpretation, focused conversational and validation refinements, test and evidence preparation, and report editing. We adopted its assistance only when appropriate, manually reviewing and verifying all generated information before inclusion.
