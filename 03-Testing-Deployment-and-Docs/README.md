@@ -66,13 +66,6 @@ If a message omits required information, the dialogue manager asks for the next 
 python -m unittest discover -s tests -v
 ```
 
-To rebuild the submission PDF from `report.md`, install the optional PDF dependency and run the builder:
-
-```powershell
-python -m pip install -r report-requirements.txt
-python build_pdf.py
-```
-
 The current acceptance suite contains 14 tests for positive workflows, multi-turn context, clarification/slot filling, safety gates, invalid data, unknown batches and fallback behavior. Latest output is in [evidence/unit_tests.txt](evidence/unit_tests.txt); the extended CLI transcript is in [evidence/cli_demo_transcript.txt](evidence/cli_demo_transcript.txt); and five isolated scenario transcripts are in [evidence/scenario_transcripts.md](evidence/scenario_transcripts.md). Regenerate the transcripts with `python evidence/capture_cli_demo.py` and `python evidence/capture_scenarios.py`. These are local software checks, not a Prayogshala run or a human-user study. Test requirements and known limitations are in [TESTS.md](TESTS.md).
 
 ## Project files
@@ -83,9 +76,7 @@ The current acceptance suite contains 14 tests for positive workflows, multi-tur
 - `tests/` — executable functional and negative tests.
 - `docs/` — architecture, conversation flow and intent examples.
 - `evidence/` — reproducible local outputs; add the team’s Prayogshala screenshots and Stream details here.
-- `report/` — submission PDF; `report.md` is its editable text source.
-- `build_pdf.py` — rebuilds the submission PDF from the Markdown report source.
-- `build_report.py` and `build_pdf.py` — rebuild the report artifacts from project content (the PDF builder requires ReportLab; Word generation also requires python-docx and Pillow).
+- `report/` — assignment report PDF.
 - `CONTRIBUTIONS.md` — proposed four-way module allocation and the team’s declaration fields.
 - `RUBRIC_TRACEABILITY.md` — assignment criteria mapped to the current evidence and remaining team actions.
 - `AI_USAGE.md` — disclosure of AI-assisted work for the team to review.
