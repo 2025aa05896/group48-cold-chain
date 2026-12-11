@@ -24,6 +24,8 @@ The runnable interfaces import `02-Conversation-and-Interfaces/coldchain.py`. Th
 
 Python 3.10 or newer is required. From the repository root, install the Streamlit dependency:
 
+The supplied JupyterLab screenshots show Python 3.12. `requirements.txt` leaves Streamlit unpinned, and the exact installed Streamlit version was not captured in the evidence.
+
 ```powershell
 python -m pip install -r .\02-Conversation-and-Interfaces\requirements.txt
 ```
@@ -82,11 +84,11 @@ assistant> B-101 status: QUARANTINED. Product: demo yogurt. Readings: 1; inciden
 - [Phase I report PDF](03-Testing-Deployment-and-Docs/report/Group_48_A1_PhaseI_Report.pdf)
 - [Stream recording link](03-Testing-Deployment-and-Docs/STREAM_LINK.txt)
 
-The team supplied the screenshots included in the report as Prayogshala/JupyterLab evidence; the RunPod proxy remains visible. At capture time, the workspace showed root-level `app.py` and `tests/`; the current repository organizes these under `02-Conversation-and-Interfaces/` and `03-Testing-Deployment-and-Docs/`. The screenshots show app and test behavior, but do not verify the exact current folder layout. The checked-in unit-test and CLI text logs are separate local software runs, not Prayogshala screenshots or a human-user study.
+We include the group's JupyterLab screenshots as Prayogshala evidence; the RunPod proxy remains visible. At capture time, the workspace showed root-level `app.py` and `tests/`; the current repository organizes these under `02-Conversation-and-Interfaces/` and `03-Testing-Deployment-and-Docs/`. The screenshots show app and test behavior, but do not verify the exact current folder layout. The checked-in unit-test and CLI text logs are separate local software runs, not Prayogshala screenshots or a human-user study.
 
 ## Team and submission record
 
-The GitHub repository URL is `https://github.com/2025aa05896/group48-cold-chain`; the Phase I tag is `assignment-1`. The team supplied the recording intervals and reports that the 17:39 Stream video is accessible to anyone with the link. The canonical share URL is in `03-Testing-Deployment-and-Docs/STREAM_LINK.txt`.
+The GitHub repository URL is `https://github.com/2025aa05896/group48-cold-chain`; the Phase I tag is `assignment-1`. We supplied the recording intervals and report that the 17:39 Stream video is accessible to anyone with the link. The canonical share URL is in `03-Testing-Deployment-and-Docs/STREAM_LINK.txt`.
 
 | Person | Registration number | Work and repository evidence | Recording interval |
 |---|---|---|---|
@@ -95,7 +97,6 @@ The GitHub repository URL is `https://github.com/2025aa05896/group48-cold-chain`
 | Soochan Kumar | 2025AA05507 | Tests, deployment notes, and documentation; commit `885290b` | 13:05–17:10 |
 | Vinnakota Alekhya | 2025AA05229 | N/A; no technical contribution or video participation | N/A |
 
-The team reports that the instructor accepted Alekhya's N/A exception and confirmed that no separate team coordinator role was needed. The assignment brief itself asks for four people with demonstrable technical work, so the report records the exception openly rather than attributing work that was not done. The word “coordinator” in the project topic names the cold-chain assistant, not a separate team role.
 
 ## Limitations
 
