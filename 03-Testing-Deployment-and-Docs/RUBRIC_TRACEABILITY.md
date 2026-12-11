@@ -1,25 +1,25 @@
 # Phase I rubric and deliverable traceability
 
-The supplied assignment brief assigns 10 marks: problem/use cases (1), architecture/design (2), core implementation (4), initial testing/evidence (1), and individual contribution/video (2). This audit maps the project package to those criteria without claiming external evidence that is not present.
+The supplied brief assigns 10 marks: problem/use cases (1), architecture/design (2), core implementation (4), initial testing/evidence (1), and individual contribution/video (2). This page describes the evidence included in the repository and distinguishes team-reported evidence from local software logs.
 
-| Criterion | Evidence in this package | Status and remaining proof |
+| Criterion | Evidence | Status |
 |---|---|---|
-| Problem definition and use-case analysis (1) | `DESIGN.md`, five measurable use cases, boundaries, benefits and Phase II scope in `report/` | Content prepared. Add/attach faculty scope approval evidence if required. |
-| Architecture and technical design (2) | `docs/architecture.svg`, `docs/dialogue_flow.svg`, intent/entity catalog, module interfaces, state/data model, deployment and technology trade-offs in `DESIGN.md` | Content prepared. Team should verify the diagrams and explanations match its final code and approved scope. |
-| Core functional implementation (4) | `cli.py`, `coldchain.py`, SQLite persistence, conversational context/slot filling, quarantine and disposition gate, local run instructions | 14 local tests pass. The group still needs to reproduce the run in BITS Prayogshala and capture its own verification screenshots as required by the brief. |
-| Initial testing and execution evidence (1) | `TESTS.md`, `tests/test_coldchain.py`, `evidence/unit_tests.txt`, `evidence/cli_demo_transcript.txt`, five isolated captured runs in `evidence/scenario_transcripts.md` | Local evidence is genuine and reproducible; it is not a Prayogshala screenshot or human-user study. Add team-generated institutional screenshots/logs. |
-| Individual contribution and video (2) | Proposed module allocation in `CONTRIBUTIONS.md`; walkthrough plan in `evidence/demo_outline.md` | Not complete: add four real names/registration numbers, coordinator, actual module ownership, challenge/resolution, commit evidence and timestamps; record/upload/test the 12–20 minute Stream video. This portion cannot be evidenced by a proposed split. |
+| Problem definition and use cases (1) | `01-Database-and-Workflow/DESIGN.md` and the report: target user, scope, measurable objectives, five use cases, boundaries, and Phase II direction. | Prepared. The team reports instructor scope confirmation; no separate approval artifact is stored in this repository. |
+| Architecture and design (2) | Architecture and dialogue-flow diagrams, intent examples, state/data model, module interfaces, technology choices, and the report's architecture section. | Prepared. Both CLI and Streamlit interfaces are part of the current implementation. |
+| Core implementation (4) | CLI, Streamlit chat, deterministic intent/slot handling, SQLite storage, excursion quarantine, disposition gate, and simulated release. | Implemented. Setup commands for the current folder layout are in the root `README.md`. |
+| Initial tests and evidence (1) | `03-Testing-Deployment-and-Docs/TESTS.md`, test suite, captured test/CLI logs, and the report screenshots. | The checked-in text logs are local runs. The team supplied JupyterLab screenshots as Prayogshala evidence; the visible RunPod proxy is disclosed in the report. The screenshots show a flat root-level workspace, while the current repository has app and tests in `02/` and `03/`; they document behavior but do not verify that exact current folder layout. They do not establish food-safety validity or user-study results. |
+| Individual contribution and video (2) | `CONTRIBUTIONS.md`, report appendices, repository commits, supplied 17:39 Stream recording, and the actual intervals in `evidence/demo_outline.md`. | Three active contributors have recorded work, commits, and video intervals. The team reports that the instructor accepted Vinnakota Alekhya's N/A exception. The assignment text requires four people with technical work, so the exception remains a possible individual-mark risk and is stated openly. |
 
-## Mandatory package checks
+## Submission checks
 
-| Brief requirement | Location/status |
+| Brief requirement | Repository evidence/status |
 |---|---|
-| Report as PDF named `Group_[ID]_A1_PhaseI_Report.pdf` | `report/Group_48_A1_PhaseI_Report.pdf`; team identity/video/URL fields remain pending |
-| Four-person identification and contribution matrix | Appendix in report and `CONTRIBUTIONS.md`; names/IDs must be added by team |
-| GitHub URL, readable history and `assignment-1` tag | `GITHUB_LINK.txt`; not supplied or created |
-| Microsoft Stream URL with institutional access | `STREAM_LINK.txt`; recording not available |
-| BITS Prayogshala development/testing and report screenshots | Not performed in this local workspace; team action required |
-| Reproduction instructions/dependencies/safe environment example | `README.md`, `requirements.txt`, `.env.example` |
-| AI-assistance disclosure | `AI_USAGE.md` and report |
+| Final report PDF named `Group_[ID]_A1_PhaseI_Report.pdf` | `03-Testing-Deployment-and-Docs/report/Group_48_A1_PhaseI_Report.pdf`; contains the team identities, supplied timestamps, report content, and screenshots. |
+| GitHub URL, readable commit history, and phase tag | Root `README.md` and report contain the repository URL. The `assignment-1` tag is intended to identify the corrected Phase I snapshot. |
+| Microsoft Stream URL and access | `03-Testing-Deployment-and-Docs/STREAM_LINK.txt`; team reports anyone with the link can play the 17:39 recording. |
+| Four-person contribution matrix and evidence | `CONTRIBUTIONS.md` and report appendix list all four identities, commits/work evidence, intervals, typed signatures/date, and the reported N/A exception. |
+| Prayogshala evidence screenshots | Included in the report from team-supplied JupyterLab screenshots; the RunPod proxy is visible and disclosed. Original screenshots are not stored separately in this repository. |
+| Setup, dependencies, tests, limitations, safe environment example | Root `README.md`, `02-Conversation-and-Interfaces/requirements.txt`, `01-Database-and-Workflow/.env.example`, and `TESTS.md`. |
+| AI-assistance disclosure | `AI_USAGE.md` and the report. |
 
-No contributor identity, approval, commit, signature, institutional run, screenshot, or video claim should be added unless the team can verify it.
+The assignment uses “coordinator” in the Group 48 topic name for the cold-chain assistant. The team reports that a separate team coordinator position was not required by its instructor.

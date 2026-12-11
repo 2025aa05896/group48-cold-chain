@@ -32,7 +32,7 @@ Additional clarification test: “temperature is 12 C” without a selected batc
 
 ## Conversational design: intents, entities and context
 
-The prototype uses deterministic regular-expression patterns rather than a trained language model. `respond` recognizes supported intents, extracts entities, validates required fields, and calls a business method. This makes the behavior inspectable and repeatable, with the trade-off of limited English paraphrase coverage. Representative utterances and fields are catalogued in [`docs/intent_examples.json`](docs/intent_examples.json).
+The prototype uses deterministic regular-expression patterns rather than a trained language model. `respond` recognizes supported intents, extracts entities, validates required fields, and calls a business method. This makes the behavior inspectable and repeatable, with the trade-off of limited English paraphrase coverage. Representative utterances and fields are catalogued in [`intent_examples.json`](../02-Conversation-and-Interfaces/docs/intent_examples.json).
 
 | Intent | Main entities/slots | Example |
 |---|---|---|
@@ -43,17 +43,18 @@ The prototype uses deterministic regular-expression patterns rather than a train
 | `release_batch` | `batch_id`, `reviewer` | “Release batch B-02 reviewer Sam” |
 | `help` / `cancel` / `fallback` | Supported command or incomplete request | “Help”, “cancel”, or an unsupported question |
 
-Conversation state is stored by session ID. The active batch supports later readings. Pending creation/readings store the slots already given so the assistant asks for missing details without asking the user to repeat known values. Users can cancel an incomplete request. See the [dialogue-flow diagram](docs/dialogue_flow.svg).
+Conversation state is stored by session ID. The active batch supports later readings. Pending creation/readings store the slots already given so the assistant asks for missing details without asking the user to repeat known values. Users can cancel an incomplete request. See the [dialogue-flow diagram](../02-Conversation-and-Interfaces/docs/dialogue_flow.svg).
 
 ## Architecture and data flow
 
 ![Group 48 cold-chain architecture](docs/architecture.png)
 
-Text moves through this pipeline: CLI input → normalization and rule-based intent/entity parsing → clarification and session-context merge → input validation → batch workflow/state transition → SQLite persistence → response generation. No retrieval, hosted model, external tool or API is used in Phase I. The component and conversational flows are separately shown in `docs/architecture.svg` and `docs/dialogue_flow.svg`.
+Text enters through either the CLI or Streamlit chat interface, then moves through normalization and rule-based intent/entity parsing → clarification and session-context merge → input validation → batch workflow/state transition → SQLite persistence → response generation. No retrieval, hosted model, external tool or API is used in Phase I. The component and conversational flows are separately shown in `docs/architecture.svg` and `../02-Conversation-and-Interfaces/docs/dialogue_flow.svg`.
 
 | Module/interface | Responsibility |
 |---|---|
-| `cli.main()` | Parses `--db`, starts an interactive session, sends user messages to the coordinator and prints responses |
+| `cli.main()` | Parses `--db`, starts an interactive session, sends user messages to the dialogue manager and prints responses |
+| `app.py` | Provides the Streamlit chat interface and a per-browser-session conversation ID |
 | `ColdChainCoordinator.respond(session_id, message)` | Applies intent patterns, slot collection, context and fallback behavior |
 | `create_batch`, `record_reading`, `record_disposition`, `release`, `batch` | Validate and execute individual business operations |
 | `_db()` and context helpers | Open SQLite, create/migrate session slots, and persist active/pending dialogue state |
@@ -79,13 +80,13 @@ In-range readings do not clear quarantine. Closed states `RELEASED_SIMULATED` an
 | Choice | Reason and trade-off |
 |---|---|
 | Python 3.10+ | Readable implementation and standard-library-only runtime; no framework installation burden |
-| Interactive CLI | Matches Group 48’s Appendix A stack and makes conversation turns easy to replay; no graphical interface |
+| CLI and Streamlit interfaces | CLI matches Group 48’s Appendix A stack and supports replayable turns; Streamlit provides the demonstrated browser chat interface |
 | Pattern matching and explicit slots | Transparent, deterministic, and testable; less flexible than statistical NLU or an LLM |
 | SQLite | Local persistence and reproducible setup without a database service; no multi-user sync or role control |
 | Per-batch limits | Avoids assuming one range fits all products; validity must come from approved procedures, never from this application |
 | Simulated release | Demonstrates workflow gating without affecting real inventory |
 
-Run with `python cli.py` from the project directory. The database defaults to `data/coldchain.sqlite3`; `--db` or `COLDCHAIN_DB` selects another path. There are no models, model identifiers, quantization settings, external APIs or secrets to configure.
+From the repository root, run the CLI with `python .\02-Conversation-and-Interfaces\cli.py` or Streamlit with `python -m streamlit run .\02-Conversation-and-Interfaces\app.py`. The CLI database defaults to `02-Conversation-and-Interfaces/data/coldchain.sqlite3`; `--db` or `COLDCHAIN_DB` selects another path. There are no models, model identifiers, quantization settings, external APIs or secrets to configure. See the root `README.md` for dependency installation and test commands.
 
 ## Evaluation metrics
 

@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760" role="img" aria-labelledby="title desc">
  <title id="title">Group 48 cold-chain dialogue flow</title>
- <desc id="desc">User text is normalized and matched to an intent. The dialogue manager merges session context and fills required slots, asking only for missing information. Valid requests call the state machine and persist to SQLite. Unsupported requests return a fallback without claiming an action.</desc>
+ <desc id="desc">Text from the CLI or Streamlit chat is normalized and matched to an intent. The dialogue manager merges session context and fills required slots, asking only for missing information. Valid requests call the state machine and persist to SQLite. Unsupported requests return a fallback without claiming an action.</desc>
  <defs>
   <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#315c47"/></marker>
   <style>.box{fill:#f1f7f2;stroke:#315c47;stroke-width:3;rx:16}.warn{fill:#fff1d1;stroke:#ad7a11;stroke-width:3;rx:16}.txt{font:700 20px Arial;fill:#20382c}.sub{font:16px Arial;fill:#34483b}.line{stroke:#315c47;stroke-width:4;fill:none;marker-end:url(#arrow)}</style>
  </defs>
  <rect width="1120" height="760" fill="#fff"/>
  <text x="560" y="42" class="txt" text-anchor="middle">Phase I dialogue and action flow</text>
- <rect class="box" x="360" y="75" width="400" height="75"/><text x="560" y="108" class="txt" text-anchor="middle">User sends a message</text><text x="560" y="133" class="sub" text-anchor="middle">Interactive CLI</text>
+ <rect class="box" x="360" y="75" width="400" height="75"/><text x="560" y="108" class="txt" text-anchor="middle">User sends a message</text><text x="560" y="133" class="sub" text-anchor="middle">CLI or Streamlit chat</text>
  <path class="line" d="M560 150 V185"/>
  <rect class="box" x="300" y="190" width="520" height="100"/><text x="560" y="225" class="txt" text-anchor="middle">Normalize and identify intent/entities</text><text x="560" y="253" class="sub" text-anchor="middle">Rule patterns extract batch, product, temperatures, reviewer and decision</text><text x="560" y="276" class="sub" text-anchor="middle">No external model or API</text>
  <path class="line" d="M560 290 V330"/>
@@ -21,5 +21,5 @@
  <rect class="box" x="360" y="650" width="350" height="75"/><text x="535" y="681" class="txt" text-anchor="middle">Respond with truthful outcome</text><text x="535" y="706" class="sub" text-anchor="middle">Success, blocked, failure or simulation</text>
  <path class="line" d="M560 455 V650"/>
  <rect class="warn" x="40" y="635" width="250" height="90"/><text x="165" y="670" class="txt" text-anchor="middle">Unsupported request</text><text x="165" y="698" class="sub" text-anchor="middle">Fallback; no action claimed</text>
- <path class="line" d="M400 420 H165 V625"/>
+ <path class="line" d="M300 265 H20 V680 H30"/><text x="165" y="625" class="sub" text-anchor="middle">Unsupported intent</text>
 </svg>

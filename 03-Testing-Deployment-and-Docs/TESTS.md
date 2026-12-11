@@ -1,6 +1,21 @@
 # Test plan and results
 
-Run with `python -m unittest discover -s tests -v`. The suite uses a fresh temporary SQLite database per test; captured output is in `evidence/unit_tests.txt`.
+From the repository root, run the suite with the conversation module on Python's import path.
+
+PowerShell:
+
+```powershell
+$env:PYTHONPATH = (Resolve-Path .\02-Conversation-and-Interfaces).Path
+python -m unittest discover -s .\03-Testing-Deployment-and-Docs\tests -v
+```
+
+Linux shell (including JupyterLab terminals):
+
+```bash
+PYTHONPATH=02-Conversation-and-Interfaces python -m unittest discover -s 03-Testing-Deployment-and-Docs/tests -v
+```
+
+The suite uses a fresh temporary SQLite database per test; captured output is in `evidence/unit_tests.txt`.
 
 | Scenario | Type | Expected result | Result |
 |---|---|---|---|

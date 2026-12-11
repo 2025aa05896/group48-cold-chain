@@ -1,15 +1,13 @@
-# Microsoft Stream walkthrough plan (not a recording)
+# Recorded Microsoft Stream walkthrough index
 
-Target a 16–18 minute screen-and-voice demonstration. Replace “Contributor 1–4” with the real names after assignment. Each contributor should share their own code, explain one design choice and challenge, then run or test their own module. Record the actual timestamps only after the final video is uploaded and playback has been checked for faculty access.
+The team reports a total recording length of 17:39 and supplied the intervals below. The individual segment boundaries have not been independently frame-checked. The link is in `../STREAM_LINK.txt`.
 
-| Approx. time | Presenter | Demonstration |
+| Supplied interval | Presenter | Related files and explanation |
 |---|---|---|
-| 00:00–01:30 | Coordinator | Introduce Group 48’s problem, target user, boundaries, and the demo-only limits |
-| 01:30–04:30 | Contributor 1 | Show `cli.py` and `respond`; demonstrate intent patterns, incomplete batch slot filling and context; explain a parser challenge |
-| 04:30–07:30 | Contributor 2 | Show SQLite tables and persistence; create/query a batch and explain how history is retrieved |
-| 07:30–10:30 | Contributor 3 | Demonstrate an excursion, quarantine, `HOLD`/`DISPOSE`/`RELEASE` disposition rules and the simulated release gate |
-| 10:30–13:30 | Contributor 4 | Run the test suite, show positive/negative results and evidence/reproduction files; explain a test or packaging challenge |
-| 13:30–16:30 | All contributors | Run one end-to-end scenario, inspect batch history, show a blocked release, and restate limitations |
-| 16:30–18:00 | Coordinator/all | Summarize Phase II plan and answer questions |
+| 00:00–07:40 | Radeesh P | `01-Database-and-Workflow/coldchain.py`, `DESIGN.md`: SQLite records, batch workflow, excursion incident, quarantine, and disposition-gated simulated release. Technical challenge: keep state/history consistent through those transitions. |
+| 07:40–13:05 | AV Amruta | `02-Conversation-and-Interfaces/coldchain.py`, `cli.py`, `app.py`: intent/slot handling, active-batch context, CLI and Streamlit interface. Technical challenge: retain known fields across turns while asking only for missing information. |
+| 13:05–17:10 | Soochan Kumar | `03-Testing-Deployment-and-Docs/tests/test_coldchain.py`, `TESTS.md`, `evidence/`: test suite, reproducible scenarios, run instructions and limitations. Technical challenge: verify success, failure, context and release gates repeatably. |
+| 17:10–17:39 | Radeesh P | Closing remarks and summary, per the team-supplied interval. |
+| N/A | Vinnakota Alekhya | No presentation or technical contribution; the team reports the instructor accepted this N/A exception. |
 
-The brief requires all four contributors to be individually identified and to receive meaningful time. Show the repository structure, application startup and relevant source/functions; slides alone do not satisfy the demonstration requirement. Do not present the local evidence in this package as a Prayogshala run or as the Stream recording.
+The supplied intervals cover 00:00–17:39 without gaps. The assignment asks all four people to demonstrate technical work; the report records the instructor-reported N/A exception rather than attributing work to Alekhya.

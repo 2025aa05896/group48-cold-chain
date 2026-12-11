@@ -1,23 +1,23 @@
-# Group 48 contribution plan and declaration
+# Group 48 contribution record and declaration
 
-The four work areas below are a proposed balanced allocation for the Group 48 team. They are not a claim that any named person has completed that work. Before submission, assign each area to a real contributor, have that contributor run and explain the code, and replace the evidence fields with matching repository commits/files and Stream timestamps.
+The repository commits, supplied recording intervals, and team-provided identities are recorded below. The technical challenge summaries describe the implementation visible in the cited files. The team reports that the instructor accepted Vinnakota Alekhya's N/A exception and confirmed that no separate team coordinator role was required.
 
-| Contributor | Proposed technical ownership | Files/functions to own and demonstrate | Challenge to explain |
-|---|---|---|---|
-| Contributor 1 | Conversation design, intent patterns, slot filling, CLI interaction | `cli.py`; `ColdChainCoordinator.respond`, `_continue_create`, `_continue_reading` in `coldchain.py` | Preserving details across turns while asking only for missing information |
-| Contributor 2 | SQLite persistence and batch history | Schema and database methods in `coldchain.py`: `_db`, `create_batch`, `batch`, `_set_active`, `_pending` | Keeping batch, reading, incident, disposition and conversation records consistent |
-| Contributor 3 | Excursion rules and workflow state machine | `record_reading`, `record_disposition`, `release` in `coldchain.py`; transition design in `DESIGN.md` | Preventing release before a recorded reviewer disposition and marking simulation accurately |
-| Contributor 4 | Acceptance tests, reproducibility, evidence and report packaging | `tests/test_coldchain.py`, `TESTS.md`, `evidence/`, `build_pdf.py`, `report.md`, `README.md` | Turning requirements into repeatable positive, negative and multi-turn checks |
+| Person | Registration number | Technical work and repository evidence | Technical challenge and implementation approach | Stream interval |
+|---|---|---|---|---|
+| Radeesh P | 2025AA05896 | Database and business workflow in `01-Database-and-Workflow/coldchain.py`; design in `01-Database-and-Workflow/DESIGN.md`; commits `ba897a5` (workflow implementation), `f949deb` (role-folder rename). | Challenge: retain a consistent batch history as readings, excursions, incidents, and reviewer decisions change status. Approach: persist these records in SQLite, quarantine on an out-of-range reading, and require a `RELEASE` disposition before simulated release. | 00:00–07:40; 17:10–17:39 |
+| AV Amruta | 2025AA05944 | Conversation handling and interfaces in `02-Conversation-and-Interfaces/coldchain.py`, `cli.py`, and `app.py`; commit `0eec4ad`. | Challenge: handle incomplete requests across turns without losing supplied values or asking for them again. Approach: persist pending fields and active-batch context, request only missing slots, and expose the same dialogue manager through CLI and Streamlit. | 07:40–13:05 |
+| Soochan Kumar | 2025AA05507 | Unit tests and documentation in `03-Testing-Deployment-and-Docs/tests/test_coldchain.py`, `TESTS.md`, `evidence/`, and `README.md`; commit `885290b`. | Challenge: make success, failure, context carryover, and release-gate behavior repeatable. Approach: use 14 unittest cases with isolated temporary SQLite databases and capture CLI scenarios separately. | 13:05–17:10 |
+| Vinnakota Alekhya | 2025AA05229 | N/A; no technical contribution or repository commit. | N/A; no technical work to report. | N/A; no video participation. |
 
-## Contributor identity and evidence fields
+The supplied intervals span the reported 17:39 recording. The team reports that the recording link is accessible to anyone with the link; the canonical link is in `STREAM_LINK.txt`.
 
-Fill these at the end when the team confirms names, registration numbers, the coordinator, real ownership, and authentic evidence.
+## Typed signatures and date
 
-| Contributor | Name | Registration number | Coordinator? | Actual owned module/files | Challenge and resolution | Stream timestamp | Commit/file evidence | Signature/date |
-|---|---|---|---|---|---|---|---|---|
-| 1 | `[add name]` | `[add number]` | `[yes/no]` | `[confirm]` | `[complete after work]` | `[mm:ss–mm:ss]` | `[commit/file]` | `[complete]` |
-| 2 | `[add name]` | `[add number]` | `[yes/no]` | `[confirm]` | `[complete after work]` | `[mm:ss–mm:ss]` | `[commit/file]` | `[complete]` |
-| 3 | `[add name]` | `[add number]` | `[yes/no]` | `[confirm]` | `[complete after work]` | `[mm:ss–mm:ss]` | `[commit/file]` | `[complete]` |
-| 4 | `[add name]` | `[add number]` | `[yes/no]` | `[confirm]` | `[complete after work]` | `[mm:ss–mm:ss]` | `[commit/file]` | `[complete]` |
+| Name | Typed signature | Date |
+|---|---|---|
+| Radeesh P | Radeesh P | 11 December 2026 |
+| AV Amruta | AV Amruta | 11 December 2026 |
+| SOOCHAN KUMAR . | SOOCHAN KUMAR . | 11 December 2026 |
+| Vinnakota Alekhya | N/A | N/A |
 
-The four contributors must have meaningful speaking and execution time in the video. The report, commits and video must agree. Do not claim a commit, contribution, approval, signature or recording timestamp that does not exist.
+The declarations reflect the information supplied by the team. The written assignment asks all four people to own demonstrable technical work; the reported N/A exception is recorded honestly and may affect the individual-contribution assessment. “Coordinator” in the project topic refers to the cold-chain assistant, not a separate team position.
